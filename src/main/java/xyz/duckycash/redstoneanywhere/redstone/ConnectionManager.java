@@ -40,7 +40,7 @@ public final class ConnectionManager {
 
         // A dust component can turn onto another face of the same support block.
         for (BlockFace otherFace : DirectionUtils.CARDINAL_FACES) {
-            if (otherFace == normal || otherFace == normal.getOpposite()) continue;
+            if (otherFace == normal || isOpposite(otherFace, normal)) continue;
             addDust(connected, placements.getAt(world, source.x(), source.y(), source.z(), otherFace));
         }
         return List.copyOf(connected);
@@ -56,11 +56,17 @@ public final class ConnectionManager {
         int dz = second.z() - first.z();
         if (dx == 0 && dy == 0 && dz == 0) {
             return first.blockFace() != second.blockFace()
-                && second.blockFace() != first.blockFace().getOpposite();
+                && !isOpposite(second.blockFace(), first.blockFace());
         }
         if (first.blockFace() != second.blockFace()) return false;
         if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) != 1) return false;
         return DirectionUtils.arePerpendicular(DirectionUtils.fromDelta(dx, dy, dz), first.blockFace());
+    }
+
+    private static boolean isOpposite(BlockFace first, BlockFace second) {
+        return first.getModX() == -second.getModX()
+            && first.getModY() == -second.getModY()
+            && first.getModZ() == -second.getModZ();
     }
 
     private static void addDust(List<PlacementData> result, PlacementData candidate) {
