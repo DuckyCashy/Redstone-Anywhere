@@ -24,3 +24,11 @@ tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
     options.release.set(25)
 }
+
+// Resolve the plugin version placeholder in plugin.yml.
+tasks.processResources {
+    filteringCharset = "UTF-8"
+    filesMatching("plugin.yml") {
+        expand("project" to mapOf("version" to project.version))
+    }
+}
