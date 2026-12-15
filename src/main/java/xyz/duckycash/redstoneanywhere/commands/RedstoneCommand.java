@@ -3,16 +3,14 @@ package xyz.duckycash.redstoneanywhere.commands;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
-import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import xyz.duckycash.redstoneanywhere.RedStoneAnywhere;
 import xyz.duckycash.redstoneanywhere.config.ConfigManager;
 import xyz.duckycash.redstoneanywhere.items.RedstoneItem;
 import xyz.duckycash.redstoneanywhere.placement.PlacementManager;
 
-import java.util.List;
 
-public final class RedstoneCommand implements CommandExecutor, TabCompleter {
+public final class RedstoneCommand implements CommandExecutor {
     private static final List<String> COMPONENTS = List.of("dust", "torch", "repeater", "comparator");
     private final RedStoneAnywhere plugin;
     private final ConfigManager messages;
@@ -55,10 +53,4 @@ public final class RedstoneCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
-    @Override
-    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (args.length == 1) return List.of("give", "reload");
-        if (args.length == 2 && args[0].equalsIgnoreCase("give")) return COMPONENTS;
-        return List.of();
-    }
 }
