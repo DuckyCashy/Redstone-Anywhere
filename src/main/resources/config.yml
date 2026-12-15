@@ -10,7 +10,7 @@ components:
   sticky-repeater: true
   sticky-comparator: true
 redstone:
-  # Recalculate component states every server tick.
+  # Recalculate simulated components every server tick.
   update-interval-ticks: 1
-  # Allow component signal strength to be exposed through BlockRedstoneEvent.
+  # Expose simulated signal strength through Bukkit redstone events.
   vanilla-output-bridge: true
