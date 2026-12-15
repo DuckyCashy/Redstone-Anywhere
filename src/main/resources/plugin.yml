@@ -1,0 +1,16 @@
+name: RedStoneAnywhere
+version: '${project.version}'
+main: xyz.duckycash.redstoneanywhere.RedStoneAnywhere
+api-version: '26.3'
+author: DuckyCashy
+description: An independent Paper implementation inspired by Sticky Redstone.
+commands:
+  redstoneanywhere:
+    description: Main command for RedStone Anywhere.
+    usage: /redstoneanywhere <give|reload>
+    aliases: [rsa]
+    permission: redstoneanywhere.admin
+permissions:
+  redstoneanywhere.admin:
+    description: Allows administration of RedStone Anywhere.
+    default: op
