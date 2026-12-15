@@ -1,0 +1,13 @@
+# RedStone Anywhere configuration
+settings:
+  # Prevent placing custom components in protected or invalid locations.
+  require-solid-support: true
+  # Save placement records when the plugin disables and after changes.
+  autosave: true
+  autosave-interval-seconds: 60
+
+components:
+  sticky-dust: true
+  sticky-torch: true
+  sticky-repeater: true
+  sticky-comparator: true
