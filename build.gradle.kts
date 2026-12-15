@@ -14,6 +14,8 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.3.build.+")
+
+    testImplementation("org.junit.jupiter:junit-jupiter:5.12.2")
 }
 
 java {
@@ -31,4 +33,9 @@ tasks.processResources {
     filesMatching("plugin.yml") {
         expand(mapOf("version" to project.version))
     }
+}
+
+
+tasks.test {
+    useJUnitPlatform()
 }
