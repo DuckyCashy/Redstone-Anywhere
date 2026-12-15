@@ -1,7 +1,7 @@
 name: RedStoneAnywhere
 version: '${version}'
 main: xyz.duckycash.redstoneanywhere.RedStoneAnywhere
-api-version: '26.3'
+api-version: '26.4'
 author: DuckyCashy
 description: An independent Paper implementation inspired by Sticky Redstone.
 commands:
