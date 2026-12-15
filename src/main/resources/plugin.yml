@@ -1,5 +1,5 @@
 name: RedStoneAnywhere
-version: '${project.version}'
+version: '${version}'
 main: xyz.duckycash.redstoneanywhere.RedStoneAnywhere
 api-version: '26.3'
 author: DuckyCashy
