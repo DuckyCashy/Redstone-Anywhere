@@ -9,6 +9,8 @@ import xyz.duckycash.redstoneanywhere.config.ConfigManager;
 import xyz.duckycash.redstoneanywhere.items.RedstoneItem;
 import xyz.duckycash.redstoneanywhere.placement.PlacementManager;
 
+import java.util.List;
+
 
 public final class RedstoneCommand implements CommandExecutor {
     private static final List<String> COMPONENTS = List.of("dust", "torch", "repeater", "comparator");
