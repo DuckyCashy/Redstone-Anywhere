@@ -29,6 +29,6 @@ tasks.withType<JavaCompile>().configureEach {
 tasks.processResources {
     filteringCharset = "UTF-8"
     filesMatching("plugin.yml") {
-        expand("version" to project.version)
+        expand(mapOf("version" to project.version))
     }
 }
