@@ -5,6 +5,8 @@ import xyz.duckycash.redstoneanywhere.commands.CommandTabCompleter;
 import xyz.duckycash.redstoneanywhere.commands.RedstoneCommand;
 import xyz.duckycash.redstoneanywhere.config.ConfigManager;
 import xyz.duckycash.redstoneanywhere.listeners.BlockBreakListener;
+import xyz.duckycash.redstoneanywhere.listeners.BlockPlaceListener;
+import xyz.duckycash.redstoneanywhere.listeners.RedstoneListener;
 import xyz.duckycash.redstoneanywhere.listeners.PlayerInteractListener;
 import xyz.duckycash.redstoneanywhere.persistence.PlacementStorage;
 import xyz.duckycash.redstoneanywhere.placement.PlacementManager;
@@ -34,6 +36,8 @@ public final class RedStoneAnywhere extends JavaPlugin {
         getServer().getPluginManager().registerEvents(
             new BlockBreakListener(this, placementManager), this
         );
+        getServer().getPluginManager().registerEvents(new BlockPlaceListener(this), this);
+        getServer().getPluginManager().registerEvents(new RedstoneListener(this), this);
         interactListener.restoreDisplays();
 
         RedstoneCommand command = new RedstoneCommand(this, configManager, placementManager);
