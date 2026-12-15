@@ -7,3 +7,4 @@ unknown-component: "&cUnknown component. Available: dust, torch, repeater, compa
 invalid-support: "&cThat face cannot support a RedStone Anywhere component."
 component-disabled: "&cThat component is disabled in the configuration."
 placed: "&aComponent placed."
+removed: "&aComponent removed."
