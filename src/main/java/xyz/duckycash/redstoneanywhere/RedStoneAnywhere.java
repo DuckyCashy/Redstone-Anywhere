@@ -2,6 +2,7 @@ package xyz.duckycash.redstoneanywhere;
 
 import org.bukkit.plugin.java.JavaPlugin;
 import xyz.duckycash.redstoneanywhere.commands.RedstoneCommand;
+import xyz.duckycash.redstoneanywhere.commands.CommandTabCompleter;
 import xyz.duckycash.redstoneanywhere.config.ConfigManager;
 import xyz.duckycash.redstoneanywhere.listeners.BlockBreakListener;
 import xyz.duckycash.redstoneanywhere.listeners.PlayerInteractListener;
@@ -34,7 +35,7 @@ public final class RedStoneAnywhere extends JavaPlugin {
         RedstoneCommand command = new RedstoneCommand(this, configManager, placementManager);
         if (getCommand("redstoneanywhere") != null) {
             getCommand("redstoneanywhere").setExecutor(command);
-            getCommand("redstoneanywhere").setTabCompleter(command);
+            getCommand("redstoneanywhere").setTabCompleter(new CommandTabCompleter());
         }
 
         placementStorage.load();
