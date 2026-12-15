@@ -1,0 +1,6 @@
+prefix: "&8[&cRedStone Anywhere&8] "
+no-permission: "&cYou do not have permission to do that."
+player-only: "&cThis command can only be used by a player."
+reloaded: "&aConfiguration reloaded."
+usage: "&7Usage: /redstoneanywhere <give|reload>"
+unknown-component: "&cUnknown component. Available: dust, torch, repeater, comparator."
