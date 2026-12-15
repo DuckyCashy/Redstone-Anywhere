@@ -26,18 +26,24 @@ public final class PlayerInteractListener implements Listener {
     private final PlacementManager placements;
     private final RedstoneItem items;
     private final NamespacedKey displayKey;
+    private final NamespacedKey supportKey;
 
     public PlayerInteractListener(RedStoneAnywhere plugin, PlacementManager placements) {
         this.plugin = plugin;
         this.placements = placements;
         this.items = new RedstoneItem(plugin);
         this.displayKey = new NamespacedKey(plugin, "component_display");
+        this.supportKey = new NamespacedKey(plugin, "support");
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onInteract(PlayerInteractEvent event) {
-        if (event.getAction() != Action.RIGHT_CLICK_BLOCK || event.getHand() != EquipmentSlot.HAND)
+        if (event.getHand() != EquipmentSlot.HAND) return;
+        if (event.getAction() == Action.LEFT_CLICK_BLOCK) {
+            removeComponent(event);
             return;
+        }
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
 
         ItemStack held = event.getItem();
         String component = items.getComponent(held);
@@ -69,6 +75,27 @@ public final class PlayerInteractListener implements Listener {
         event.getPlayer().sendMessage(plugin.getConfigManager().message("placed"));
     }
 
+    private void removeComponent(PlayerInteractEvent event) {
+        Block support = event.getClickedBlock();
+        if (support == null) return;
+
+        BlockFace face = event.getBlockFace();
+        PlacementData placement = placements.getAt(
+            support.getWorld(), support.getX(), support.getY(), support.getZ(), face
+        );
+        if (placement == null) return;
+
+        event.setCancelled(true);
+        placements.removeAt(support.getLocation(), face);
+        removeDisplay(support.getLocation(), face);
+
+        ItemStack drop = items.create(placement.component());
+        support.getWorld().dropItemNaturally(
+            support.getLocation().add(0.5, 0.5, 0.5), drop
+        );
+        event.getPlayer().sendMessage(plugin.getConfigManager().message("removed"));
+    }
+
     public void restoreDisplays() {
         for (PlacementData placement : placements.getAll()) {
             World world = plugin.getServer().getWorld(placement.worldId());
@@ -97,9 +124,9 @@ public final class PlayerInteractListener implements Listener {
             entity.setPersistent(true);
             entity.getPersistentDataContainer().set(displayKey, PersistentDataType.STRING, component);
             entity.getPersistentDataContainer().set(
-                new NamespacedKey(plugin, "support"),
+                supportKey,
                 PersistentDataType.STRING,
-                support.getBlockX() + ":" + support.getBlockY() + ":" + support.getBlockZ() + ":" + face.name()
+                supportKey(support, face)
             );
         });
         display.setRotation(face == BlockFace.UP || face == BlockFace.DOWN ? 0 : face.getModX() == 0
@@ -110,11 +137,15 @@ public final class PlayerInteractListener implements Listener {
     private void removeDisplay(Location support, BlockFace face) {
         World world = support.getWorld();
         if (world == null) return;
-        String key = support.getBlockX() + ":" + support.getBlockY() + ":" + support.getBlockZ() + ":" + face.name();
-        NamespacedKey supportKey = new NamespacedKey(plugin, "support");
+        String key = supportKey(support, face);
         for (ItemDisplay display : world.getEntitiesByClass(ItemDisplay.class)) {
             if (key.equals(display.getPersistentDataContainer().get(supportKey, PersistentDataType.STRING)))
                 display.remove();
         }
+    }
+
+    private String supportKey(Location support, BlockFace face) {
+        return support.getBlockX() + ":" + support.getBlockY() + ":"
+            + support.getBlockZ() + ":" + face.name();
     }
 }
