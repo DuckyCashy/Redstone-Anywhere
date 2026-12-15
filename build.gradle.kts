@@ -13,9 +13,9 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
-    testCompileOnly("io.papermc.paper:paper-api:26.3.build.+")
-    testRuntimeOnly("io.papermc.paper:paper-api:26.3.build.+")
+    compileOnly("io.papermc.paper:paper-api:26.4.build.+")
+    testCompileOnly("io.papermc.paper:paper-api:26.4.build.+")
+    testRuntimeOnly("io.papermc.paper:paper-api:26.4.build.+")
 
     testImplementation("org.junit.jupiter:junit-jupiter:5.12.2")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.12.2")
