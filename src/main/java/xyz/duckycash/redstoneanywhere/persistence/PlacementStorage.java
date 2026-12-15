@@ -32,13 +32,15 @@ public final class PlacementStorage {
         for (String key : section.getKeys(false)) {
             String base = "placements." + key + ".";
             try {
-                UUID worldId = UUID.fromString(yaml.getString(base + "world"));
+                String world = yaml.getString(base + "world");
+                if (world == null) throw new IllegalArgumentException("Missing world UUID");
                 placements.add(new PlacementData(
-                    worldId,
+                    UUID.fromString(world),
                     yaml.getInt(base + "x"),
                     yaml.getInt(base + "y"),
                     yaml.getInt(base + "z"),
-                    yaml.getString(base + "component", "dust")
+                    yaml.getString(base + "component", "dust"),
+                    yaml.getString(base + "face", "UP")
                 ));
             } catch (IllegalArgumentException exception) {
                 plugin.getLogger().warning("Skipping invalid placement record: " + key);
@@ -56,6 +58,7 @@ public final class PlacementStorage {
             yaml.set(base + "y", placement.y());
             yaml.set(base + "z", placement.z());
             yaml.set(base + "component", placement.component());
+            yaml.set(base + "face", placement.blockFace().name());
         }
         try {
             if (!plugin.getDataFolder().exists() && !plugin.getDataFolder().mkdirs()) {
