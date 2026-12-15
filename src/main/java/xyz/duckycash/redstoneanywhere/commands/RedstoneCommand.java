@@ -1,5 +1,6 @@
 package xyz.duckycash.redstoneanywhere.commands;
 
+import org.bukkit.block.Block;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -7,10 +8,9 @@ import org.bukkit.entity.Player;
 import xyz.duckycash.redstoneanywhere.RedStoneAnywhere;
 import xyz.duckycash.redstoneanywhere.config.ConfigManager;
 import xyz.duckycash.redstoneanywhere.items.RedstoneItem;
+import xyz.duckycash.redstoneanywhere.placement.PlacementData;
 import xyz.duckycash.redstoneanywhere.placement.PlacementManager;
-
 import java.util.List;
-
 
 public final class RedstoneCommand implements CommandExecutor {
     private static final List<String> COMPONENTS = List.of("dust", "torch", "repeater", "comparator");
@@ -51,8 +51,43 @@ public final class RedstoneCommand implements CommandExecutor {
                 .forEach(item -> player.getWorld().dropItemNaturally(player.getLocation(), item));
             return true;
         }
+        if (args.length == 2 && args[0].equalsIgnoreCase("delay")) {
+            if (!(sender instanceof Player player)) {
+                sender.sendMessage(messages.message("player-only"));
+                return true;
+            }
+            int delay;
+            try { delay = Integer.parseInt(args[1]); }
+            catch (NumberFormatException exception) { sender.sendMessage(messages.message("invalid-delay")); return true; }
+            if (delay < 1 || delay > 4) { sender.sendMessage(messages.message("invalid-delay")); return true; }
+            PlacementData found = findTarget(player, "repeater");
+            if (found == null) { sender.sendMessage(messages.message("no-repeater")); return true; }
+            placements.update(found.withDelay(delay));
+            sender.sendMessage(messages.message("delay-set").replace("%delay%", Integer.toString(delay)));
+            return true;
+        }
+        if (args.length == 1 && args[0].equalsIgnoreCase("mode")) {
+            if (!(sender instanceof Player player)) {
+                sender.sendMessage(messages.message("player-only"));
+                return true;
+            }
+            PlacementData found = findTarget(player, "comparator");
+            if (found == null) { sender.sendMessage(messages.message("no-comparator")); return true; }
+            PlacementData updated = found.withSubtractMode(!found.subtractMode());
+            placements.update(updated);
+            sender.sendMessage(messages.message("mode-set").replace("%mode%",
+                updated.subtractMode() ? "SUBTRACT" : "COMPARE"));
+            return true;
+        }
         sender.sendMessage(messages.message("usage"));
         return true;
     }
 
+    private PlacementData findTarget(Player player, String component) {
+        Block target = player.getTargetBlockExact(6);
+        if (target == null) return null;
+        return placements.getAll().stream().filter(p -> p.worldId().equals(player.getWorld().getUID())
+            && p.x() == target.getX() && p.y() == target.getY() && p.z() == target.getZ()
+            && p.component().equals(component)).findFirst().orElse(null);
+    }
 }

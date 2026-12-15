@@ -1,0 +1,14 @@
+RedStone Anywhere resource pack assets
+
+The four item textures in assets/redstoneanywhere/textures/item/ are used with
+permission from SuperMartijn642, creator of Sticky Redstone:
+https://github.com/SuperMartijn642/StickyRedstone
+
+Original texture paths:
+- sticky_redstone_dust.png
+- sticky_redstone_torch.png
+- sticky_repeater.png
+- sticky_comparator.png
+
+RedStone Anywhere is an unofficial, independently developed Paper plugin.
+It is not affiliated with or endorsed by SuperMartijn642, Mojang, or Microsoft.

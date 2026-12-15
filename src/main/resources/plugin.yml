@@ -3,11 +3,11 @@ version: '${version}'
 main: xyz.duckycash.redstoneanywhere.RedStoneAnywhere
 api-version: '26.4'
 author: DuckyCashy
-description: An independent Paper implementation inspired by Sticky Redstone.
+description: Face-mounted redstone components for Paper.
 commands:
   redstoneanywhere:
     description: Main command for RedStone Anywhere.
-    usage: /redstoneanywhere <give|reload>
+    usage: /redstoneanywhere <give|reload|delay|mode>
     aliases: [rsa]
     permission: redstoneanywhere.admin
 permissions:
