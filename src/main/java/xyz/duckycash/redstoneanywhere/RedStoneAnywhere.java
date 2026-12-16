@@ -16,6 +16,7 @@ import xyz.duckycash.redstoneanywhere.placement.PlacementManager;
 import xyz.duckycash.redstoneanywhere.redstone.RedstoneManager;
 import java.io.File;
 import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 public final class RedStoneAnywhere extends JavaPlugin {
  private ConfigManager configManager; private PlacementStorage placementStorage; private PlacementManager placementManager; private RedstoneManager redstoneManager;
  @Override public void onEnable() {
@@ -40,11 +41,11 @@ public final class RedStoneAnywhere extends JavaPlugin {
   getLogger().info("RedStone Anywhere enabled with " + placementManager.getAll().size() + " saved placements.");
  }
  private void exportResourcePack() {
-  File pack = new File(getDataFolder(), "RedStoneAnywhere-Resource-Pack.zip"); if (pack.exists()) return;
+  File pack = new File(getDataFolder(), "RedStoneAnywhere-Resource-Pack.zip");
   try (var input = getResource("RedStoneAnywhere-Resource-Pack.zip")) {
    if (input == null) { getLogger().warning("Bundled resource pack is missing."); return; }
    if (!getDataFolder().exists() && !getDataFolder().mkdirs()) throw new java.io.IOException("Could not create plugin data directory.");
-   Files.copy(input, pack.toPath()); getLogger().info("Resource pack exported to " + pack.getAbsolutePath());
+   Files.copy(input, pack.toPath(), StandardCopyOption.REPLACE_EXISTING); getLogger().info("Resource pack exported (updated) at " + pack.getAbsolutePath());
   } catch (java.io.IOException exception) { getLogger().severe("Could not export resource pack: " + exception.getMessage()); }
  }
  @Override public void onDisable() { if (redstoneManager != null) redstoneManager.stop(); if (placementStorage != null) placementStorage.save(); }
