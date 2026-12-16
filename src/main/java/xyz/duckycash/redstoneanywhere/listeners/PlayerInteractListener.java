@@ -125,16 +125,47 @@ public final class PlayerInteractListener implements Listener {
         World world = support.getWorld(); if (world == null) return;
         removeDisplay(support, face);
         Vector normal = new Vector(face.getModX(), face.getModY(), face.getModZ());
-        Location at = support.clone().add(0.5, 0.5, 0.5).add(normal.multiply(0.505));
+
+        // The display's origin is the centre of the mounted component. Keep it just
+        // outside the support face; offsetting by 0.505 from the block centre makes
+        // it float roughly half a block away from the surface.
+        Location at = support.clone().add(0.5, 0.5, 0.5).add(normal.multiply(0.005));
+
         ItemDisplay display = world.spawn(at, ItemDisplay.class, entity -> {
             entity.setItemStack(items.create(component));
             entity.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);
-            entity.setPersistent(true); entity.setInvulnerable(true); entity.setSilent(true); entity.setGravity(false);
+            entity.setBillboard(org.bukkit.entity.Display.Billboard.FIXED);
+            entity.setPersistent(true);
+            entity.setInvulnerable(true);
+            entity.setSilent(true);
+            entity.setGravity(false);
             entity.getPersistentDataContainer().set(displayKey, PersistentDataType.STRING, component);
             entity.getPersistentDataContainer().set(supportKey, PersistentDataType.STRING, supportKey(support, face));
         });
-        float yaw = switch (facing) { case SOUTH -> 0; case WEST -> 90; case NORTH -> 180; case EAST -> -90; default -> 0; };
-        float pitch = face == BlockFace.DOWN ? 180 : (face == BlockFace.UP ? 0 : 90);
+
+        // Generated item models lie in a vertical plane by default. Walls keep
+        // that orientation; floors and ceilings rotate the plane onto the face.
+        float yaw;
+        float pitch;
+        if (face == BlockFace.UP || face == BlockFace.DOWN) {
+            yaw = switch (facing) {
+                case SOUTH -> 0;
+                case WEST -> 90;
+                case NORTH -> 180;
+                case EAST -> -90;
+                default -> 0;
+            };
+            pitch = face == BlockFace.UP ? -90 : 90;
+        } else {
+            yaw = switch (face) {
+                case SOUTH -> 0;
+                case WEST -> 90;
+                case NORTH -> 180;
+                case EAST -> -90;
+                default -> 0;
+            };
+            pitch = 0;
+        }
         display.setRotation(yaw, pitch);
     }
 
