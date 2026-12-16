@@ -6,10 +6,9 @@ author: DuckyCashy
 description: Face-mounted redstone components for Paper.
 commands:
   redstoneanywhere:
-    description: Main command for RedStone Anywhere.
-    usage: /redstoneanywhere <give|reload|delay|mode>
+    description: Opens the component menu or manages RedStone Anywhere.
+    usage: /redstoneanywhere <items|give|reload|delay|mode>
     aliases: [rsa]
-    permission: redstoneanywhere.admin
 permissions:
   redstoneanywhere.admin:
     description: Allows administration of RedStone Anywhere.
