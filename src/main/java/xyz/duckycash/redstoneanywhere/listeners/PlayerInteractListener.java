@@ -26,8 +26,11 @@ public final class PlayerInteractListener implements Listener {
     private final PlacementManager placements;
     private final RedstoneItem items;
     private final NamespacedKey displayKey, supportKey;
+
     public PlayerInteractListener(RedStoneAnywhere plugin, PlacementManager placements) {
-        this.plugin = plugin; this.placements = placements; this.items = new RedstoneItem(plugin);
+        this.plugin = plugin;
+        this.placements = placements;
+        this.items = new RedstoneItem(plugin);
         this.displayKey = new NamespacedKey(plugin, "component_display");
         this.supportKey = new NamespacedKey(plugin, "support");
     }
@@ -35,8 +38,12 @@ public final class PlayerInteractListener implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onInteract(PlayerInteractEvent event) {
         if (event.getHand() != EquipmentSlot.HAND) return;
-        if (event.getAction() == Action.LEFT_CLICK_BLOCK) { removeComponent(event); return; }
+        if (event.getAction() == Action.LEFT_CLICK_BLOCK) {
+            removeComponent(event);
+            return;
+        }
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+
         Block support = event.getClickedBlock();
         if (support == null) return;
         BlockFace face = event.getBlockFace();
@@ -64,10 +71,12 @@ public final class PlayerInteractListener implements Listener {
         if (component == null) return;
         if (!PlacementValidator.isValidSupport(support, face,
             plugin.getConfig().getBoolean("settings.require-solid-support", true))) {
-            event.getPlayer().sendMessage(plugin.getConfigManager().message("invalid-support")); return;
+            event.getPlayer().sendMessage(plugin.getConfigManager().message("invalid-support"));
+            return;
         }
         if (!plugin.getConfig().getBoolean("components.sticky-" + component, true)) {
-            event.getPlayer().sendMessage(plugin.getConfigManager().message("component-disabled")); return;
+            event.getPlayer().sendMessage(plugin.getConfigManager().message("component-disabled"));
+            return;
         }
 
         BlockFace facing = event.getPlayer().getFacing();
@@ -93,7 +102,6 @@ public final class PlayerInteractListener implements Listener {
         spawnDisplay(location, face, facing, component);
         if (event.getPlayer().getGameMode() != org.bukkit.GameMode.CREATIVE && held != null)
             held.setAmount(held.getAmount() - 1);
-        event.getPlayer().sendMessage(plugin.getConfigManager().message("placed"));
         plugin.getRedstoneManager().refreshSoon(support.getWorld(), support.getX(), support.getY(), support.getZ());
     }
 
@@ -122,13 +130,10 @@ public final class PlayerInteractListener implements Listener {
     }
 
     private void spawnDisplay(Location support, BlockFace face, BlockFace facing, String component) {
-        World world = support.getWorld(); if (world == null) return;
+        World world = support.getWorld();
+        if (world == null) return;
         removeDisplay(support, face);
         Vector normal = new Vector(face.getModX(), face.getModY(), face.getModZ());
-
-        // The display's origin is the centre of the mounted component. Keep it just
-        // outside the support face; offsetting by 0.505 from the block centre makes
-        // it float roughly half a block away from the surface.
         Location at = support.clone().add(0.5, 0.5, 0.5).add(normal.multiply(0.005));
 
         ItemDisplay display = world.spawn(at, ItemDisplay.class, entity -> {
@@ -143,8 +148,6 @@ public final class PlayerInteractListener implements Listener {
             entity.getPersistentDataContainer().set(supportKey, PersistentDataType.STRING, supportKey(support, face));
         });
 
-        // Generated item models lie in a vertical plane by default. Walls keep
-        // that orientation; floors and ceilings rotate the plane onto the face.
         float yaw;
         float pitch;
         if (face == BlockFace.UP || face == BlockFace.DOWN) {
@@ -170,7 +173,8 @@ public final class PlayerInteractListener implements Listener {
     }
 
     private void removeDisplay(Location support, BlockFace face) {
-        World world = support.getWorld(); if (world == null) return;
+        World world = support.getWorld();
+        if (world == null) return;
         String key = supportKey(support, face);
         for (ItemDisplay display : world.getEntitiesByClass(ItemDisplay.class))
             if (key.equals(display.getPersistentDataContainer().get(supportKey, PersistentDataType.STRING))) display.remove();

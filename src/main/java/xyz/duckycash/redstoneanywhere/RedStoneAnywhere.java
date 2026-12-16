@@ -27,7 +27,7 @@ public final class RedStoneAnywhere extends JavaPlugin {
   ItemMenuListener itemMenu = new ItemMenuListener(this);
   getServer().getPluginManager().registerEvents(interact, this); getServer().getPluginManager().registerEvents(itemMenu, this);
   getServer().getPluginManager().registerEvents(new BlockBreakListener(this, placementManager), this);
-  getServer().getPluginManager().registerEvents(new BlockPlaceListener(this), this);
+  getServer().getPluginManager().registerEvents(new BlockPlaceListener(this, placementManager), this);
   getServer().getPluginManager().registerEvents(new ExplosionListener(this, placementManager), this);
   getServer().getPluginManager().registerEvents(new PistonListener(this, placementManager), this);
   getServer().getPluginManager().registerEvents(new RedstoneListener(this), this); interact.restoreDisplays();
