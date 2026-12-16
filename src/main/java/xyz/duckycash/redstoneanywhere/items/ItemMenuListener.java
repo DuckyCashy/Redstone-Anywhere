@@ -30,7 +30,6 @@ public final class ItemMenuListener implements Listener {
   String component = items.getComponent(event.getCurrentItem()); if (component == null) return;
   ItemStack reward = items.create(component);
   player.getInventory().addItem(reward).values().forEach(left -> player.getWorld().dropItemNaturally(player.getLocation(), left));
-  player.sendMessage("§aReceived " + reward.getItemMeta().getDisplayName() + "§a.");
  }
  @EventHandler public void onDrag(InventoryDragEvent event) {
   if (event.getView().getTopInventory().getHolder() instanceof MenuHolder) event.setCancelled(true);

@@ -58,11 +58,9 @@ public final class PlayerInteractListener implements Listener {
                 if (mounted.component().equals("comparator")) {
                     PlacementData updated = mounted.withSubtractMode(!mounted.subtractMode());
                     placements.update(updated);
-                    event.getPlayer().sendMessage("§aComparator mode: §f" + (updated.subtractMode() ? "SUBTRACT" : "COMPARE"));
                 } else {
                     int delay = mounted.delay() % 4 + 1;
                     placements.update(mounted.withDelay(delay));
-                    event.getPlayer().sendMessage("§aRepeater delay: §f" + delay);
                 }
                 plugin.getRedstoneManager().refreshSoon(support.getWorld(), support.getX(), support.getY(), support.getZ());
                 return;
@@ -71,11 +69,9 @@ public final class PlayerInteractListener implements Listener {
         if (component == null) return;
         if (!PlacementValidator.isValidSupport(support, face,
             plugin.getConfig().getBoolean("settings.require-solid-support", true))) {
-            event.getPlayer().sendMessage(plugin.getConfigManager().message("invalid-support"));
             return;
         }
         if (!plugin.getConfig().getBoolean("components.sticky-" + component, true)) {
-            event.getPlayer().sendMessage(plugin.getConfigManager().message("component-disabled"));
             return;
         }
 
@@ -115,7 +111,6 @@ public final class PlayerInteractListener implements Listener {
         placements.removeAt(support.getLocation(), face);
         removeDisplay(support.getLocation(), face);
         support.getWorld().dropItemNaturally(support.getLocation().add(0.5, 0.5, 0.5), items.create(p.component()));
-        event.getPlayer().sendMessage(plugin.getConfigManager().message("removed"));
         plugin.getRedstoneManager().refreshSoon(support.getWorld(), support.getX(), support.getY(), support.getZ());
     }
 
