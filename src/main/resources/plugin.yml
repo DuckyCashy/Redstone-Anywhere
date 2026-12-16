@@ -5,10 +5,11 @@ api-version: '26.4'
 author: DuckyCashy
 description: Face-mounted redstone components for Paper.
 commands:
-  redstoneanywhere:
-    description: Opens the component menu or manages RedStone Anywhere.
-    usage: /redstoneanywhere <items|give|reload|delay|mode>
-    aliases: [rsa]
+  rsa:
+    description: Opens the RedStone Anywhere component menu or manages the plugin.
+    usage: /rsa <items|give|reload|delay|mode>
+    aliases:
+      - redstoneanywhere
 permissions:
   redstoneanywhere.admin:
     description: Allows administration of RedStone Anywhere.

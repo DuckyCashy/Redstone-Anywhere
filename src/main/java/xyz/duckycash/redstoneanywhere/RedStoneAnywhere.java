@@ -31,8 +31,12 @@ public final class RedStoneAnywhere extends JavaPlugin {
   getServer().getPluginManager().registerEvents(new PistonListener(this, placementManager), this);
   getServer().getPluginManager().registerEvents(new RedstoneListener(this), this); interact.restoreDisplays();
   RedstoneCommand command = new RedstoneCommand(this, configManager, placementManager, itemMenu);
-  if (getCommand("redstoneanywhere") != null) { getCommand("redstoneanywhere").setExecutor(command); getCommand("redstoneanywhere").setTabCompleter(new CommandTabCompleter()); }
+  var rsaCommand = getCommand("rsa");
+  if (rsaCommand == null) throw new IllegalStateException("Command 'rsa' is missing from plugin.yml; refusing to enable without its command.");
+  rsaCommand.setExecutor(command);
+  rsaCommand.setTabCompleter(new CommandTabCompleter());
   new RecipeManager(this).register(); exportResourcePack(); redstoneManager.start();
+  getLogger().info("Registered /rsa (alias: /redstoneanywhere).");
   getLogger().info("RedStone Anywhere enabled with " + placementManager.getAll().size() + " saved placements.");
  }
  private void exportResourcePack() {
