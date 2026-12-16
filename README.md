@@ -11,6 +11,16 @@ RedStone Anywhere adds separately obtainable redstone components mounted to any 
 - Sticky Repeater
 - Sticky Comparator
 
+Each component is a distinct plugin item backed by a PAPER carrier and a unique persistent component identifier. It is not a renamed vanilla redstone item: vanilla redstone dust, torches, repeaters and comparators remain untouched.
+
+## Getting components
+
+- Run /rsa items to open the in-game component menu. Click a component to receive it.
+- Administrators can use /rsa give <dust|torch|repeater|comparator> [player] [amount].
+- Configurable crafting recipes are also registered when enabled.
+
+Paper's stable plugin API does not expose a supported way for plugins to add arbitrary entries to the vanilla Creative inventory search catalogue. The in-game component menu is the supported way to browse and obtain these custom items.
+
 ## Features
 
 - Six-face attachment with saved orientation and persistent placements.
@@ -28,7 +38,7 @@ RedStone Anywhere adds separately obtainable redstone components mounted to any 
 
 ## Resource pack
 
-The plugin exports plugins/RedStoneAnywhere/RedStoneAnywhere-Resource-Pack.zip on startup. Host the ZIP at a direct HTTPS URL and set it in server.properties:
+The plugin exports plugins/RedStoneAnywhere/RedStoneAnywhere-Resource-Pack.zip on startup. The pack is optional for item identity and mechanics, but required for the custom item models and textures to render as designed. Host the ZIP at a direct HTTPS URL and set it in server.properties:
 
 ~~~properties
 resource-pack=https://your-host.example/RedStoneAnywhere-Resource-Pack.zip
@@ -38,12 +48,13 @@ The pack is generated from src/main/resourcepack, bundled in the plugin JAR and 
 
 ## Commands
 
-- /redstoneanywhere give <dust|torch|repeater|comparator>
-- /redstoneanywhere delay <1-4> — set the delay of the repeater you're looking at.
-- /redstoneanywhere mode — toggle compare/subtract mode on the comparator you're looking at.
-- /redstoneanywhere reload
+- /rsa items — open the component menu.
+- /rsa give <dust|torch|repeater|comparator> [player] [amount] — administrator item distribution.
+- /rsa delay <1-4> — set the delay of the repeater you're looking at.
+- /rsa mode — toggle compare/subtract mode on the comparator you're looking at.
+- /rsa reload
 
-Permission: redstoneanywhere.admin (operators by default).
+Administrative commands require redstoneanywhere.admin (operators by default). The item menu is available to all players.
 
 ## Building
 
